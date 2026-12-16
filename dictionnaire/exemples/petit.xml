@@ -1,0 +1,26 @@
+<mediawiki>
+  <page>
+    <title>plage</title>
+    <ns>0</ns>
+    <revision><text>== {{langue|fr}} ==
+=== {{S|nom|fr}} ===
+# Étendue de [[sable]] bordant un plan d’[[eau]].
+#* ''Un exemple, à ignorer.''
+=== {{S|verbe|fr|flexion}} ===
+# ''Première personne du singulier de'' [[plager]].
+</text></revision>
+  </page>
+  <page>
+    <title>Discussion:plage</title>
+    <ns>1</ns>
+    <revision><text>Page de discussion, à ignorer.</text></revision>
+  </page>
+  <page>
+    <title>chat</title>
+    <ns>0</ns>
+    <revision><text>== {{langue|fr}} ==
+=== {{S|nom|fr}} ===
+# [[mammifère|Mammifère]] [[félin]].
+</text></revision>
+  </page>
+</mediawiki>
