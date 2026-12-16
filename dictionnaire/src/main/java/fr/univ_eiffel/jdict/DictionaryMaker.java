@@ -11,19 +11,23 @@ public class DictionaryMaker {
 
         String title = ""; //stocke le mot de la page
         int ns = -1;
-    
+        String text = "";  //de la page
+
         while (reader.hasNext()) {
             int event = reader.next();     // le reader avance d'un cran tant qu'il y a qql chose a lire
 
             if (event == XMLStreamConstants.START_ELEMENT && "title".equals(reader.getLocalName())) {
                 title = reader.getElementText(); //on garde le mot de la page
             }
+            if (event == XMLStreamConstants.START_ELEMENT && "text".equals(reader.getLocalName())) {
+                text = reader.getElementText(); //on garde le texte de la page
+            }
             if (event == XMLStreamConstants.START_ELEMENT && "ns".equals(reader.getLocalName())) {
                 ns = Integer.parseInt(reader.getElementText()); //on garde le numero 
             }
             if (event == XMLStreamConstants.END_ELEMENT && "page".equals(reader.getLocalName())) {
                 if (ns == 0) { //si c'est un mot du dictionnaire
-                    System.out.println(title); //on affiche le mot et sa définition
+                    System.out.println(title + "\t" + text);                
                 }
             }
         }
