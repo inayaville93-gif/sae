@@ -6,16 +6,25 @@ import javax.xml.stream.XMLStreamReader;
 
 public class DictionaryMaker {
     public static void main(String[] args) throws Exception {
-        // 1. on crée le "doigt" qui va lire le XML arrivant sur l'entrée standard
+        // on crée le reader qui va lire le XML arrivant sur l'entrée standard
         XMLStreamReader reader = XMLInputFactory.newInstance().createXMLStreamReader(System.in, "UTF-8");
 
-        // 2. tant qu'il reste quelque chose à lire...
+        String title = ""; //stocke le mot de la page
+        int ns = -1;
+    
         while (reader.hasNext()) {
-            int event = reader.next();     // ... le doigt avance d'un cran
+            int event = reader.next();     // le reader avance d'un cran tant qu'il y a qql chose a lire
 
-            
             if (event == XMLStreamConstants.START_ELEMENT && "title".equals(reader.getLocalName())) {
-                System.out.println(reader.getElementText()); //si cest une balise title on affiche le mot qu'elle contient
+                title = reader.getElementText(); //on garde le mot de la page
+            }
+            if (event == XMLStreamConstants.START_ELEMENT && "ns".equals(reader.getLocalName())) {
+                ns = Integer.parseInt(reader.getElementText()); //on garde le numero 
+            }
+            if (event == XMLStreamConstants.END_ELEMENT && "page".equals(reader.getLocalName())) {
+                if (ns == 0) { //si c'est un mot du dictionnaire
+                    System.out.println(title); //on affiche le mot et sa définition
+                }
             }
         }
     }
