@@ -27,6 +27,7 @@ public class DictionaryMaker {
         String title = ""; //stocke le mot de la page
         int ns = -1;
         String text = "";  //de la page
+        List<Entry> entries = new ArrayList<>();
 
         while (reader.hasNext()) {
             int event = reader.next();     // le reader avance d'un cran tant qu'il y a qql chose a lire
@@ -78,10 +79,13 @@ public class DictionaryMaker {
                         long start = position;
                         out.print(line);
                         position += line.getBytes("UTF-8").length;
-                        System.out.println(title + " : octets " + start + " à " + (position -1)); //test
+                        entries.add(new Entry(title, start, position - 1));
                     }
                 }
             }
+        }
+        for (Entry e : entries){
+            System.out.println(e.title() + " : " + e.start() + " -> " + e.end());
         }
         out.close();
 
