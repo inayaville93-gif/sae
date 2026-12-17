@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.json.JSONObject;
 
 public class DictionaryMaker {
     public static void main(String[] args) throws Exception {
@@ -31,7 +32,6 @@ public class DictionaryMaker {
             }
             if (event == XMLStreamConstants.END_ELEMENT && "page".equals(reader.getLocalName())) {
                 if (ns == 0) { //si c'est un mot du dictionnaire
-                    System.out.println(title);
                     String[] lines = text.split("\n"); 
                     boolean inFrench = false; 
                     String type = "";
@@ -49,21 +49,24 @@ public class DictionaryMaker {
                                 } else{
                                     type = "";
                                 }
-                                System.out.println("[" + type + "]");
                             }
 
                         if (line.startsWith("#") && !line.startsWith("#*") && !line.startsWith("#:") && inFrench && !type.isEmpty()) { //si c'est une définition car une def starts with #, #* exemple et #: notes
                             String def = line.substring(2);
-                            List<String> list = definitions.get(type);
-                            if (list == null){
-                                list = new ArrayList<>();
-                                definitions.put(type, list);
-                                list.add(def); //on ajt la def dans la liste
+                            if (!definitions.containsKey(type)) {
+                                definitions.put(type, new ArrayList<>());
                             }
+                            definitions.get(type).add(def);
                         }
                         
                     }
-                    System.out.println(title + "->" + definitions);
+                    if (!definitions.isEmpty()){
+                        JSONObject obj = new JSONObject();
+                        obj.put("title", title);
+                        obj.put("definitions", definitions);
+                        System.out.println(obj.toString());
+
+                    }
                 }
             }
         }
