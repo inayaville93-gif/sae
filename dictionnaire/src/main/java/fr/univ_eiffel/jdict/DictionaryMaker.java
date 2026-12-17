@@ -3,6 +3,10 @@ package fr.univ_eiffel.jdict;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamConstants;
 import javax.xml.stream.XMLStreamReader;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class DictionaryMaker {
     public static void main(String[] args) throws Exception {
@@ -31,6 +35,8 @@ public class DictionaryMaker {
                     String[] lines = text.split("\n"); 
                     boolean inFrench = false; 
                     String type = "";
+
+                    Map<String, List<String>> definitions = new HashMap<>();
                     for (String line : lines){
                         if (line.startsWith("== ")){
                             inFrench = line.contains("{{langue|fr}}");
@@ -47,9 +53,17 @@ public class DictionaryMaker {
                             }
 
                         if (line.startsWith("#") && !line.startsWith("#*") && !line.startsWith("#:") && inFrench && !type.isEmpty()) { //si c'est une définition car une def starts with #, #* exemple et #: notes
-                            System.out.println(line);
+                            String def = line.substring(2);
+                            List<String> list = definitions.get(type);
+                            if (list == null){
+                                list = new ArrayList<>();
+                                definitions.put(type, list);
+                                list.add(def); //on ajt la def dans la liste
+                            }
                         }
+                        
                     }
+                    System.out.println(title + "->" + definitions);
                 }
             }
         }
