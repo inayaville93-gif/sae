@@ -16,7 +16,8 @@ import org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream;
 public class DictionaryMaker {
     public static void main(String[] args) throws Exception {
         // on crée le reader qui va lire le XML arrivant sur l'entrée standard
-        XMLStreamReader reader = XMLInputFactory.newInstance().createXMLStreamReader(System.in, "UTF-8");
+        BZip2CompressorInputStream decompressed = new BZip2CompressorInputStream(System.in, true);
+        XMLStreamReader reader = XMLInputFactory.newInstance().createXMLStreamReader(decompressed, "UTF-8");        
         PrintWriter out = new PrintWriter(args[1] + ".dict", "UTF-8");
         long position = 0;
 
