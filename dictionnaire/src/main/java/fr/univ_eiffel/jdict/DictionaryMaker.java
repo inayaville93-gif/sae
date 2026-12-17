@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 import org.json.JSONObject;
 import java.io.PrintWriter;
+import java.io.DataOutputStream;
+import java.io.FileOutputStream;
 
 public class DictionaryMaker {
     public static void main(String[] args) throws Exception {
@@ -91,12 +93,17 @@ public class DictionaryMaker {
             }
             return a.title().compareTo(b.title());
         });
-        for (Entry e : entries){
-            System.out.println(e.title() + " : " + e.start() + " -> " + e.end());
+        
+        DataOutputStream index = new DataOutputStream(new FileOutputStream(args[1] + ".index"));
+        index.writeBytes("DICTINDX");
+        for(Entry entry : entries){
+            index.writeInt((int) entry.start()); //debut du mot
+            index.writeInt((int) entry.end()); //fin du mot
         }
-        out.close();
+        index.close();
 
     }
+
 
 
     static String normalize(String word){
