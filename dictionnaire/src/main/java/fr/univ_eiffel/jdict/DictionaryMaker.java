@@ -18,7 +18,7 @@ public class DictionaryMaker {
         long position = 0;
 
         JSONObject header = new JSONObject();
-        header.put("description", "defintions file");
+        header.put("description", "definition file");
         header.put("language",args[0]);
         String lineHeader = header.toString() + "\n";
         out.print(lineHeader);
@@ -84,10 +84,33 @@ public class DictionaryMaker {
                 }
             }
         }
+        entries.sort((a,b) ->{ //on trie les mots dabord avec accents et en maj et apres on departage noramlement
+            int comp = normalize(a.title()).compareTo(normalize(b.title()));
+            if(comp != 0){
+                return comp;
+            }
+            return a.title().compareTo(b.title());
+        });
         for (Entry e : entries){
             System.out.println(e.title() + " : " + e.start() + " -> " + e.end());
         }
         out.close();
 
+    }
+
+
+    static String normalize(String word){
+        String with = "àâäéèêëîïôöùûüÿç";
+        String without = "aaaeeeeiioouuuyc";
+        String result ="";
+        for (int i = 0; i < word.length(); i++){
+            char c = Character.toLowerCase(word.charAt(i));
+            int pos = with.indexOf(c);
+            if (pos != -1) {
+                c = without.charAt(pos);
+            }
+            result += c;
+        }
+        return result.toUpperCase().replace("Œ", "OE").replace("Æ", "AE");
     }
 }
