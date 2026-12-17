@@ -8,9 +8,9 @@ public class DictionarySearcher {
         RandomAccessFile index = new RandomAccessFile(args[0] + ".index", "r");
         RandomAccessFile dict = new RandomAccessFile(args[0] + ".dict", "r");
 
-        long nbWords = (index.length() - 8) / 8;      // nombre de mots dans l'index
+        long nbWords = (index.length() - 8) / 8;  // nombre de mots dans l'index
         String word = args[1];
-        boolean maj = word.equals(DictionaryMaker.normalize(word));                              // mot à chercher
+        boolean maj = word.equals(DictionaryMaker.normalize(word));  // mot à chercher
         int left= 0;
         int right = (int) nbWords - 1;
         while (left <= right ){
@@ -53,14 +53,14 @@ public class DictionarySearcher {
 
     // lit la ligne JSON du mot numéro i
     static String readLines(RandomAccessFile index, RandomAccessFile dict, int i) throws Exception {
-        index.seek(8 + i * 8);                 // on va à la case du mot n°i dans l'index
-        int start = index.readInt();          // on lit sa position
+        index.seek(8 + i * 8);                 // 8 octets 
+        int start = index.readInt();          // on lit la pos
         int end = index.readInt();
 
-        byte[] octets = new byte[end - start + 1];   // de quoi stocker la ligne
+        byte[] octets = new byte[end - start + 1];   // stocker la ligne
         dict.seek(start);                       // on va au début du mot dans le .dict
         dict.readFully(octets);               // on lit la ligne
-        return new String(octets, "UTF-8").trim();   // on la transforme en texte
+        return new String(octets, "UTF-8").trim();   // trim pour enlever le retour a la ligne a la fin
     }
 
     static int compare(String a, String b){
