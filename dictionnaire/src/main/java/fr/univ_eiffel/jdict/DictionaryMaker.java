@@ -11,6 +11,7 @@ import org.json.JSONObject;
 import java.io.PrintWriter;
 import java.io.DataOutputStream;
 import java.io.FileOutputStream;
+import org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream;
 
 public class DictionaryMaker {
     public static void main(String[] args) throws Exception {
@@ -101,6 +102,7 @@ public class DictionaryMaker {
             index.writeInt((int) entry.end()); //fin du mot
         }
         index.close();
+        out.close();
 
     }
 
