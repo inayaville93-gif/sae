@@ -30,11 +30,23 @@ public class DictionaryMaker {
                     System.out.println(title);
                     String[] lines = text.split("\n"); 
                     boolean inFrench = false; 
+                    String type = "";
                     for (String line : lines){
                         if (line.startsWith("== ")){
                             inFrench = line.contains("{{langue|fr}}");
-                        }
-                        if (line.startsWith("#") && !line.startsWith("#*") && !line.startsWith("#:") && inFrench) { //si c'est une définition car une def starts with #, #* exemple et #: notes
+                            }
+                            if (line.startsWith("===")){
+                                if (line.contains("{{S|") && line.contains("|fr")){
+                                    int start = line.indexOf("{{S|") + 4;
+                                    int end = line.indexOf("|", start);
+                                    type = line.substring(start, end);
+                                } else{
+                                    type = "";
+                                }
+                                System.out.println("[" + type + "]");
+                            }
+
+                        if (line.startsWith("#") && !line.startsWith("#*") && !line.startsWith("#:") && inFrench && !type.isEmpty()) { //si c'est une définition car une def starts with #, #* exemple et #: notes
                             System.out.println(line);
                         }
                     }
