@@ -30,7 +30,7 @@ public class DictionaryMaker {
                     System.out.println(title);
                     String[] lines = text.split("\n");  
                     for (String line : lines){
-                        if (line.startsWith("#")) { //si c'est une définition car une def starts with #
+                        if (line.startsWith("#") && !line.startsWith("#*") && !line.startsWith("#:")) { //si c'est une définition car une def starts with #, #* exemple et #: notes
                             System.out.println(line);
                         }
                     }
