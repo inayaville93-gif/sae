@@ -28,9 +28,13 @@ public class DictionaryMaker {
             if (event == XMLStreamConstants.END_ELEMENT && "page".equals(reader.getLocalName())) {
                 if (ns == 0) { //si c'est un mot du dictionnaire
                     System.out.println(title);
-                    String[] lines = text.split("\n");  
+                    String[] lines = text.split("\n"); 
+                    boolean inFrench = false; 
                     for (String line : lines){
-                        if (line.startsWith("#") && !line.startsWith("#*") && !line.startsWith("#:")) { //si c'est une définition car une def starts with #, #* exemple et #: notes
+                        if (line.startsWith("== ")){
+                            inFrench = line.contains("{{langue|fr}}");
+                        }
+                        if (line.startsWith("#") && !line.startsWith("#*") && !line.startsWith("#:") && inFrench) { //si c'est une définition car une def starts with #, #* exemple et #: notes
                             System.out.println(line);
                         }
                     }
