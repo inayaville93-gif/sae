@@ -1,0 +1,39 @@
+<?php
+session_start();
+require __DIR__ . '/../config/db.php';
+
+$message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $pseudo = trim($_POST['pseudo'] ?? '');
+    $mdp = $_POST['mdp'] ?? '';
+
+    // on cherche l'utilisateur qui a ce pseudo
+    $requete = $pdo->prepare('SELECT id_user, mdp_hash FROM Utilisateur WHERE pseudo = ?');
+    $requete->execute([$pseudo]);
+    $utilisateur = $requete->fetch();      
+
+    if ($utilisateur && password_verify($mdp, $utilisateur['mdp_hash'])) {          
+        session_regenerate_id(true);          // nouvel identifiant de session
+        $_SESSION['id_user'] = $utilisateur['id_user'];
+        $_SESSION['pseudo'] = $pseudo;
+        header('Location: parties.php');      // on l'envoie vers la page 2
+        exit;
+    }
+    $message = 'Pseudo ou mot de passe incorrect.';
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Connexion - Boggle</title></head>
+<body>
+    <h1>Se connecter</h1>
+    <p><?php echo htmlspecialchars($message); ?></p>
+    <form method="post">
+        <label>Pseudo <input name="pseudo" required></label><br>
+        <label>Mot de passe <input type="password" name="mdp" required></label><br>
+        <button type="submit">Se connecter</button>
+    </form>
+    <p><a href="inscription.php">Créer un compte</a></p>
+</body>
+</html>
