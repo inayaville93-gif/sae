@@ -8,11 +8,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.json.JSONObject;
+import java.io.PrintWriter;
 
 public class DictionaryMaker {
     public static void main(String[] args) throws Exception {
         // on crée le reader qui va lire le XML arrivant sur l'entrée standard
         XMLStreamReader reader = XMLInputFactory.newInstance().createXMLStreamReader(System.in, "UTF-8");
+        PrintWriter out = new PrintWriter(args[1] + ".dict", "UTF-8");
+        long position = 0;
+
+        JSONObject header = new JSONObject();
+        header.put("description", "defintions file");
+        header.put("language",args[0]);
+        String lineHeader = header.toString() + "\n";
+        out.print(lineHeader);
+        position = position + lineHeader.getBytes("UTF-8").length;
 
         String title = ""; //stocke le mot de la page
         int ns = -1;
@@ -64,11 +74,16 @@ public class DictionaryMaker {
                         JSONObject obj = new JSONObject();
                         obj.put("title", title);
                         obj.put("definitions", definitions);
-                        System.out.println(obj.toString());
-
+                        String line = obj.toString() + "\n";
+                        long start = position;
+                        out.print(line);
+                        position += line.getBytes("UTF-8").length;
+                        System.out.println(title + " : octets " + start + " à " + (position -1)); //test
                     }
                 }
             }
         }
+        out.close();
+
     }
 }
