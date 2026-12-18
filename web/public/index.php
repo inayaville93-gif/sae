@@ -35,6 +35,6 @@ if (isset($_SESSION['id_user'])) {
         <a class="bouton vert" href="connexion.php">Se connecter</a>
         <a class="bouton rose" href="inscription.php">Créer un compte</a>
     </p>
-    <p><a class="lien" href="mot_de_passe_oublie.php">Mot de passe oublié ?</a></p>
+    <p><a class="lien" href="mdp_oublie.php">Mot de passe oublié ?</a></p>
 </body>
 </html>
