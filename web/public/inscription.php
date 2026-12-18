@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="forme bulle"></div>
 
     <div class="carte">
-        <h1>Créer unn compte</h1>
+        <h1>Créer un compte</h1>
         <p class="message"><?php echo htmlspecialchars($message); ?></p>
         <form method="post">
             <label>Pseudo <input name="pseudo" required></label>
