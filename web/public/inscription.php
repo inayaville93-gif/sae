@@ -21,7 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><title>Inscription - Boggle</title></head>
+<head><meta charset="UTF-8"><title>Inscription - Boggle</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css"></head>
 <body>
     <h1>Créer un compte</h1>
     <p><?php echo htmlspecialchars($message); ?></p>

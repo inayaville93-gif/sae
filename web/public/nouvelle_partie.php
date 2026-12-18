@@ -9,7 +9,10 @@ if (!isset($_SESSION['id_user'])) {
 ?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><title>Nouvelle partie - Boggle</title></head>
+<head><meta charset="UTF-8"><title>Nouvelle partie - Boggle</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
     <h1>Grille en préparation…</h1>
     <p>La partie commence bientôt !</p>

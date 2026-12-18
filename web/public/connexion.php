@@ -25,7 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><title>Connexion - Boggle</title></head>
+<head><meta charset="UTF-8"><title>Connexion - Boggle</title>    
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
     <h1>Se connecter</h1>
     <p><?php echo htmlspecialchars($message); ?></p>

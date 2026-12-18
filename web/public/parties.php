@@ -14,7 +14,9 @@ $parties = [
 ?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><title>Mes parties - Boggle</title></head>
+<head><meta charset="UTF-8"><title>Mes parties - Boggle</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css"></head>
 <body>
     <h1>Bonjour <?= htmlspecialchars($_SESSION['pseudo']) ?> !</h1>
 
