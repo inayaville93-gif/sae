@@ -30,13 +30,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Se connecter</h1>
-    <p><?php echo htmlspecialchars($message); ?></p>
-    <form method="post">
-        <label>Pseudo <input name="pseudo" required></label><br>
-        <label>Mot de passe <input type="password" name="mdp" required></label><br>
-        <button type="submit">Se connecter</button>
-    </form>
-    <p><a href="inscription.php">Créer un compte</a></p>
+    <div class="forme rond"></div>
+    <div class="forme carre"></div>
+    <div class="forme bulle"></div>
+
+    <div class="carte">
+        <h1>Se connecter</h1>
+        <p class="message"><?php echo htmlspecialchars($message); ?></p>
+        <form method="post">
+            <label>Pseudo <input name="pseudo" required></label>
+            <label>Mot de passe <input type="password" name="mdp" required></label>
+            <button type="submit">Se connecter</button>
+        </form>
+        <p><a class="lien" href="inscription.php">Pas encore de compte ? Créer un compte</a></p>
+        <p><a class="lien" href="index.php">← Retour à l'accueil</a></p>
+    </div>
 </body>
 </html>

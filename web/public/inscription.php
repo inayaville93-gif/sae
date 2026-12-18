@@ -23,15 +23,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head><meta charset="UTF-8"><title>Inscription - Boggle</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap">
-    <link rel="stylesheet" href="style.css"></head>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
-    <h1>Créer un compte</h1>
-    <p><?php echo htmlspecialchars($message); ?></p>
-    <form method="post">
-        <label>Pseudo <input name="pseudo" required></label><br>
-        <label>Adresse mail <input type="email" name="mail" required></label><br>
-        <label>Mot de passe <input type="password" name="mdp" required minlength="8"></label><br>
-        <button type="submit">Créer mon compte</button>
-    </form>
+    <div class="forme rond"></div>
+    <div class="forme carre"></div>
+    <div class="forme bulle"></div>
+
+    <div class="carte">
+        <h1>Créer unn compte</h1>
+        <p class="message"><?php echo htmlspecialchars($message); ?></p>
+        <form method="post">
+            <label>Pseudo <input name="pseudo" required></label>
+            <label>Adresse mail <input type="email" name="mail" required></label>
+            <label>Mot de passe <input type="password" name="mdp" required></label>
+            <button type="submit">Créer mon compte</button>
+        </form>
+        <p><a class="lien" href="connexion.php">Déjà un compte ? Se connecter</a></p>
+        <p><a class="lien" href="index.php">← Retour à l'accueil</a></p>
+    </div>
 </body>
 </html>

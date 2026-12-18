@@ -118,3 +118,72 @@ h1 {
     bottom: 40px;
     left: 60px;
 }
+
+/* ===== la carte blanche au centre (formulaires) ===== */
+.carte {
+    background-color: white;
+    max-width: 380px;                /* largeur maximum de la carte */
+    margin: 60px auto;               /* auto à gauche et à droite = centrée */
+    padding: 30px;                   /* espace à l'intérieur de la carte */
+    border-radius: 20px;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15);   /* même effet 3D que les dés */
+    text-align: left;
+}
+
+.carte h1 {
+    font-size: 36px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* chaque étiquette sur sa propre ligne */
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* les champs de saisie : grands et arrondis */
+input {
+    display: block;
+    width: 100%;                     /* toute la largeur de la carte */
+    box-sizing: border-box;          /* le padding ne fait pas dépasser le champ */
+    padding: 12px;
+    margin-top: 6px;
+    border: 2px solid #d8cfc0;
+    border-radius: 12px;
+    font-family: inherit;            /* même police que la page */
+    font-size: 16px;
+}
+
+/* le champ dans lequel on écrit change de couleur */
+input:focus {
+    outline: none;
+    border-color: #7b7bd4;
+}
+
+/* le gros bouton vert */
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border: none;
+    border-radius: 999px;
+    background-color: #2ec4a0;
+    color: #1c1b2e;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;                 /* la souris devient une main */
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+/* le message d'erreur en rouge */
+.message {
+    color: #c0392b;
+    text-align: center;
+}
