@@ -1,0 +1,120 @@
+/* ===== la page ===== */
+body {
+    margin: 0;
+    min-height: 100vh;               /* au moins toute la hauteur de l'écran */
+    background-color: #f4ecdc;       /* bleu nuit */
+    color: #2b2a3d;
+    font-family: 'Fredoka', Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;              /* les formes qui dépassent ne créent pas de barre de défilement */
+}
+
+/* ===== l'étiquette "JEU EN LIGNE" ===== */
+.badge {
+    display: inline-block;
+     background-color: #7b7bd4;
+    color: white;
+    padding: 6px 24px;
+    border-radius: 999px;            /* très arrondi = forme de pilule */
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 40px;
+}
+
+/* ===== le titre ===== */
+h1 {
+    font-size: 80px;
+    letter-spacing: 8px;
+    margin: 10px 0;
+    text-shadow: 4px 4px 0 #f5a25d;
+}
+
+/* ===== la grille de dés ===== */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    gap: 10px;
+    justify-content: center;
+    margin: 30px;
+}
+
+.grille span {
+    height: 70px;
+    line-height: 70px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #ffd166;                          /* lettres jaunes */
+    border-radius: 12px;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* une couleur par colonne, comme le Genialpardy */
+.grille span:nth-child(4n+1) { background-color: #8a5a3c; }  /* colonne 1 : marron */
+.grille span:nth-child(4n+2) { background-color: #2f6b5e; }  /* colonne 2 : vert */
+.grille span:nth-child(4n+3) { background-color: #6b3f7a; }  /* colonne 3 : violet */
+.grille span:nth-child(4n+4) { background-color: #8a3a55; }  /* colonne 4 : rose foncé */
+
+/* quand la souris passe sur un dé */
+.grille span:hover {
+    background-color: #5fb4f0;       /* bleu clair, comme la case "100" */
+    color: white;
+    transform: translateY(-4px);     /* le dé monte un peu */
+}
+
+/* ===== les boutons ===== */
+.bouton {
+    display: inline-block;
+    padding: 12px 28px;
+    margin: 6px;
+    border-radius: 999px;
+    color: #1c1b2e;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4);
+}
+.vert { background-color: #2ec4a0; }
+.rose { background-color: #f06f9b; }
+
+.bouton:hover {
+    transform: translateY(-3px);
+}
+
+.lien {
+    color: #5a5ab0;
+    font-weight: bold;
+}
+
+/* ===== les formes de décor ===== */
+.forme {
+    position: absolute;              /* placée librement, hors du flux de la page */
+    z-index: -1;                     /* derrière le contenu */
+}
+
+.rond {                              /* anneau bleu en haut à gauche */
+    width: 100px;
+    height: 100px;
+    border: 30px solid #6c8cf5;
+    border-radius: 50%;              /* 50% = cercle */
+    top: -40px;
+    left: -40px;
+}
+
+.carre {                             /* carré rose penché à droite */
+    width: 90px;
+    height: 90px;
+    background-color: #f06f9b;
+    border-radius: 20px;
+    transform: rotate(20deg);
+    top: 60px;
+    right: 40px;
+}
+
+.bulle {                             /* rond orange en bas à gauche */
+    width: 60px;
+    height: 60px;
+    background-color: #f5a25d;
+    border-radius: 50%;
+    bottom: 40px;
+    left: 60px;
+}
