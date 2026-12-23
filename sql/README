@@ -1,0 +1,31 @@
+# Base de données (module L2)
+
+Auteur : Inaya Hamdaoui
+
+## Rôle de la base
+La base stocke les données des utilisateurs, les données des parties ainsi que les données pour permettre à un utilisateur de réinitialiser son mot de passe.
+
+## Contenu du dossier
+- `MCD.png`, `MLD.png`, `MCD.loo` : modèle conceptuel et modèle logique (Looping)
+- `creation.sql` : création des tables `Utilisateur`, `Partie`, `jouer` et des index
+- `reinitialisation.sql` : table des demandes de réinitialisation du mot de passe (pour le site web)
+- `donnees.sql` : données de test (3 utilisateurs et des parties)
+- `requetes.sql` : requêtes d'exemple sur les parties (nombre de joueurs d'une partie, pseudo et score de chaque joueur) 
+- `procedure.sql` : fonction `afficher_partie(numero)` qui affiche les joueurs d'une partie, leur score, leurs mots trouvés et s'ils ont gagné (exemple : `SELECT * FROM afficher_partie(1);`)
+- `dump_boggle.sql` : dump complet de la base (structure et données)
+
+## Installation
+```
+createdb boggle
+psql boggle -f creation.sql -f reinitialisation.sql -f donnees.sql -f procedure.sql
+```
+Ou directement à partir du dump :
+```
+createdb boggle
+psql boggle -f dump_boggle.sql
+```
+
+## Choix de conception
+- Les données d'une partie (grille, paramètres, joueurs, mots trouvés, scores) sont stockées dans une seule colonne `donnees` de type JSONB : leur structure est variable, et cela permet d'enregistrer et de relire une partie complète en une seule fois.
+- Un index GIN sur la colonne `donnees` range les clés et les valeurs du JSON, ce qui accélère les recherches avec l'opérateur `@>` (« contient »).
+- Les mots de passe sont stockés hachés (colonne `mdp_hash`), jamais en clair.
