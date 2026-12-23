@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../config/db.php';
+require __DIR__ . '/../config/relais.php';
 
 $message = '';
 
@@ -23,8 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $site = getenv('SITE_URL') ?: 'http://localhost:8000';
         $lien = $site . '/reinitialiser.php?token=' . $token;
 
-        error_log('Lien de reinitialisation : ' . $lien);  
-    }
+        envoyer_lien_reinitialisation($mail, $lien);
+        }
 
     // le MÊME message, que le compte existe ou non
     $message = 'Si cette adresse correspond à un compte, un mail vient de vous être envoyé.';

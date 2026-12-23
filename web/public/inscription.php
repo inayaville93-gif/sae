@@ -14,8 +14,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $hash = password_hash($mdp, PASSWORD_DEFAULT);
         $requete = $pdo->prepare('INSERT INTO Utilisateur (pseudo, adresse_mail, mdp_hash) VALUES (?, ?, ?)');
-        $requete->execute([$pseudo, $mail, $hash]);
-        $message = 'Compte créé. Connexion possible.';
+        try{
+            $requete-> execute([$pseudo, $mail, $hash]);
+            $message = 'Compte créé. Vous pouvez vous connecter.';
+        }
+        catch(PDOException $e){
+           $message = 'Erreur : pseudo ou mail déjà utilisé.';
+        }
     }
 }
 ?>
