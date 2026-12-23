@@ -1,3 +1,5 @@
 target/
 *.dict
-*.index
+*.indexwords.txt
+dependency-reduced-pom.xml
+*:Zone.Identifier
