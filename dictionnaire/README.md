@@ -15,7 +15,7 @@ mvn package
 
 ## Utilisation
 
-Pour créer le dictionnaire (fichiers definition.dict et definitions.index) à partir du dump compressé :
+Pour créer le dictionnaire (fichiers definitions.dict et definitions.index) à partir du dump compressé :
 
 cat frwiktionary-latest-pages-articles.xml.bz2 | java -cp target/jdict.jar fr.univ_eiffel.jdict.DictionaryMaker fr definitions
 
@@ -47,7 +47,7 @@ La première ligne est une en-tête JSON (description et langue), puis chaque mo
 Le JSON est fait avec la bibliothèque org.json.
 
 Index (`.index`) :
-Il commence par DICTINDX, puis contient pour chaque mot la position du premier et du dernier octect de sa ligne dans le .dict. Les mots sont triés d'abord par la forme normalisée (maj, sans accents) ppuis par ordre normal de base.
+Il commence par DICTINDX, puis contient pour chaque mot la position du premier et du dernier octet de sa ligne dans le .dict. Les mots sont triés d'abord par la forme normalisée (maj, sans accents) puis par ordre normal de base.
 
 Recherche : 
 DictionarySearcher cherche le mot par dichotomie dans l'index, et lit seulement la ligne utile du `.dict` grâce à RandomAccessFile.
