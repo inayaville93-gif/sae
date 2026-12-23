@@ -3,10 +3,7 @@ function envoyer_lien_reinitialisation($destinataire, $lien) {
     //clé est lue seulement dans les variables d'environnement
     $cle = trim(getenv('MAIL_API_SECRET') ?: '');
 
-    if ($cle === false || $cle === '') {
-        error_log('Lien de reinitialisation : ' . $lien);
-        return;
-    }
+
 
     //  en JSON
     $corps = json_encode([
