@@ -4,13 +4,13 @@ require __DIR__ . '/../config/db.php';
 $message = '';
 $termine = false;
 
-// le jeton arrive dans l'URL : reinitialiser.php?token=...
+// le jeton arrive dans l'URL
 $token = $_GET['token'] ?? '';
 if (!is_string($token)) {
     $token = '';
 }
 
-// on cherche une demande valide : même jeton (haché), pas expirée, pas déjà utilisée
+// demande valide
 $requete = $pdo->prepare('SELECT id_reinit, id_user FROM Reinitialisation
                           WHERE token_hash = ? AND expiration > NOW() AND utilise = FALSE');
 $requete->execute([hash('sha256', $token)]);
