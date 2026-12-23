@@ -1,11 +1,11 @@
 INSERT INTO utilisateur (pseudo, mdp_hash, adresse_mail)
-VALUES ('pierre', 'cestlhistoire', 'pierre@mail.com');
+VALUES ('pierre', '$2y$12$h5JOCReLTVIYx/FZiVYxvemYJGl.R0sp0mO7PdkX61V3xleSIHGUK', 'pierre@mail.com');
 
 INSERT INTO utilisateur (pseudo, mdp_hash, adresse_mail)
-VALUES ('lou', 'depierreetleloup', 'lou@mail.com');
+VALUES ('lou', '$2y$12$HBxOLmhp6VV1ho74n3wiTOpI7aNY.nV/zBsVE1PhS.Co31SOTuRn.', 'lou@mail.com');
 
 INSERT INTO utilisateur (pseudo, mdp_hash, adresse_mail)
-VALUES ('jean', 'unjourildit', 'jean@mail.com');
+VALUES ('jean', '$2y$12$FqbA3USs1nwL2aizSu4XJuoYMxvNOqG47vhn/OrCZsQF5MpcwowIO', 'jean@mail.com');
 
 INSERT INTO Partie (donnees) VALUES ('{
   "grille": {
