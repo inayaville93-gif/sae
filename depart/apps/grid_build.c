@@ -4,15 +4,6 @@
 #include <time.h>
 #include "grid.h"
 
-/* Utilisation : grid_build frequences.txt hauteur largeur
- * Valeurs de sortie :
- *   0   : tout va bien
- *   255 : mauvais nombre d'arguments
- *   254 : hauteur ou largeur incorrecte
- *   253 : fichier de fréquences introuvable
- *   252 : fichier de fréquences mal écrit
- *   251 : plus de mémoire disponible (malloc a échoué)
- */
 int main(int argc, char* argv[]) {
     if (argc == 2 && strcmp("author", argv[1]) == 0) {
         printf("Auteur: Inaya Hamdaoui\n");

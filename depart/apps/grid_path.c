@@ -19,7 +19,7 @@ int main(int argc, char* argv[]) {
         printf("Erreur : grille incorrecte.\n");
         return 255;
     }
-    //tests
+
         char* mot = argv[1];
     int nb_cases = g.hauteur * g.largeur;
 
@@ -27,7 +27,7 @@ int main(int argc, char* argv[]) {
     int* visite = malloc(nb_cases * sizeof(int));
     int* chemin = malloc(nb_cases * sizeof(int));
     for (int i = 0; i < nb_cases; i++) {
-        visite[i] = 0;     // au départ, aucune case n'est utilisée
+        visite[i] = 0;     // au départ aucune case n'est utilisée
     }
 
     // on essaie de commencer le mot sur chaque case, jusqu'à trouver
@@ -36,7 +36,7 @@ int main(int argc, char* argv[]) {
         longueur = chercher_mot(&g, mot, c, visite, chemin, 0);
     }
 
-    int code_retour = 1;           // 1 = mot absent
+    int code_retour = 1;           // mot absent
     if (longueur != 0) {
         for (int i = 0; i < longueur; i++) {
             printf("%d", chemin[i]);
@@ -45,7 +45,7 @@ int main(int argc, char* argv[]) {
             }
         }
         printf("\n");
-        code_retour = 0;           // 0 = mot trouvé
+        code_retour = 0;           // mot trouvé
     }
 
     free(visite);

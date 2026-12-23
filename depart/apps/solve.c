@@ -4,40 +4,20 @@
 #include "grid.h"
 #include "dico.h"
 
-/* Utilisation : solve dico.lex TAILLE_MIN HAUTEUR LARGEUR CASES...
- * Exemple     : solve dico.lex 3 4 4 G A I R R U V E QU E O T A S M J
- * Affiche tous les mots du dictionnaire présents dans la grille,
- * d'au moins TAILLE_MIN lettres, séparés par des espaces.
- * Valeurs de sortie :
- *   0   : tout va bien
- *   255 : arguments incorrects
- *   254 : fichier .lex introuvable ou incorrect
- *   253 : plus de mémoire
- *
- * Principe : c'est la même recherche que grid_path (on avance de voisine en
- * voisine, avec un tableau visite[]), mais au lieu de suivre UN mot donné,
- * on suit l'arbre du dictionnaire : à chaque case, on vérifie que les lettres
- * déjà lues forment le début d'un mot. Si ce n'est pas le cas, on arrête
- * cette piste tout de suite (c'est ce qui rend la recherche rapide).
- */
-
-/* Toutes les informations de la recherche, regroupées pour ne pas passer
- * dix paramètres à chaque fonction. */
 typedef struct {
     Grille* g;
-    FILE* f;              /* le fichier .lex ouvert */
-    Header h;             /* son en-tête */
+    FILE* f;             
+    Header h;
     int taille_min;
-    int* visite;          /* visite[i] = 1 si la case i est dans le chemin en cours */
-    char* mot;            /* les lettres lues sur le chemin en cours */
-    int longueur;         /* nombre de lettres dans mot */
-    char** trouves;       /* les mots déjà trouvés (pour ne pas les afficher 2 fois) */
+    int* visite;
+    char* mot;
+    int longueur;
+    char** trouves;
     int nb_trouves;
-    int capacite;         /* nombre de places allouées dans trouves */
-    int erreur;           /* 1 si un malloc a échoué */
+    int capacite;
+    int erreur;
 } Recherche;
 
-/* Renvoie 1 si le mot est déjà dans la liste des mots trouvés, 0 sinon. */
 int deja_trouve(Recherche* r, char* mot) {
     for (int i = 0; i < r->nb_trouves; i++) {
         if (strcmp(r->trouves[i], mot) == 0) {
@@ -50,8 +30,7 @@ int deja_trouve(Recherche* r, char* mot) {
 /* Ajoute une copie du mot à la liste des mots trouvés. */
 void ajouter_trouve(Recherche* r, char* mot) {
     if (r->nb_trouves == r->capacite) {
-        /* liste pleine : on double sa taille */
-        int nouvelle_capacite = r->capacite * 2;
+        int nouvelle_capacite = r->capacite * 2;  /* si liste pleine on double sa taille */
         char** nouveau = realloc(r->trouves, nouvelle_capacite * sizeof(char*));
         if (nouveau == NULL) {
             r->erreur = 1;
@@ -70,43 +49,35 @@ void ajouter_trouve(Recherche* r, char* mot) {
     r->nb_trouves = r->nb_trouves + 1;
 }
 
-/* On arrive sur la case c. "num" est la cellule du dictionnaire où l'on se
- * trouve : la première des lettres qui peuvent venir maintenant. */
 void explorer(Recherche* r, int c, int num) {
-    char* lettres = r->g->cases[c].lettres;   /* "A" ou "QU" */
+    char* lettres = r->g->cases[c].lettres; 
     int taille = strlen(lettres);
 
-    /* 1. on avance dans le dictionnaire avec les lettres de la case */
-    for (int i = 0; i < taille; i++) {
+    for (int i = 0; i < taille; i++) { /* 1. on cherche la lettre dans le dictionnaire */
         num = findSibling(r->f, r->h, num, lettres[i]);
         if (num == NONE) {
-            return;      /* aucun mot ne commence comme ça : on abandonne cette piste */
+            return;
         }
         num = readCell(r->f, r->h, num).fils;
     }
 
-    /* 2. on utilise la case : on la marque et on ajoute ses lettres au mot */
-    r->visite[c] = 1;
+    r->visite[c] = 1; /* on ajoute les lettres de la case au mot en cours */
     strcpy(r->mot + r->longueur, lettres);
     r->longueur = r->longueur + taille;
 
-    /* 3. si un mot se termine ici ('\0' parmi les lettres possibles), on le garde */
-    if (r->longueur >= r->taille_min && findSibling(r->f, r->h, num, '\0') != NONE) {
+    if (r->longueur >= r->taille_min && findSibling(r->f, r->h, num, '\0') != NONE) {/*si un mot se termine ici on garde */
         if (!deja_trouve(r, r->mot)) {
             ajouter_trouve(r, r->mot);
         }
     }
 
-    /* 4. on continue sur chaque voisine libre */
-    int nb_cases = r->g->hauteur * r->g->largeur;
+    int nb_cases = r->g->hauteur * r->g->largeur; /* idem sur chaque voisine libre */
     for (int v = 0; v < nb_cases; v++) {
         if (voisines(r->g, c, v) && r->visite[v] == 0) {
             explorer(r, v, num);
         }
     }
-
-    /* 5. on recule : on libère la case et on retire ses lettres du mot */
-    r->visite[c] = 0;
+    r->visite[c] = 0; /* on retire les lettres de la case du mot en cours */
     r->longueur = r->longueur - taille;
     r->mot[r->longueur] = '\0';
 }
@@ -147,7 +118,6 @@ int main(int argc, char* argv[]) {
         return 254;
     }
 
-    /* préparation de la recherche */
     int nb_cases = g.hauteur * g.largeur;
     Recherche r;
     r.g = &g;
@@ -195,7 +165,7 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    /* libération de toute la mémoire */
+    /* libération mémoire */
     if (r.trouves != NULL) {
         for (int i = 0; i < r.nb_trouves; i++) {
             free(r.trouves[i]);
