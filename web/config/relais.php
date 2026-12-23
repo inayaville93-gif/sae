@@ -33,6 +33,9 @@ function envoyer_lien_reinitialisation($destinataire, $lien) {
 
     // en cas d'échec : seulement le code dans les journaux, jamais le lien ni l'adresse
     if ($reponse === false || $code !== 202) {
-        error_log('Relais : code ' . $code);
+        if ($reponse === false || $code !== 202) {
+        $details = json_decode($reponse, true);
+        error_log('Relais : code ' . $code . ' ' . ($details['error'] ?? ''));
+    }
     }
 }
